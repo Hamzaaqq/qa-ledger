@@ -17,11 +17,15 @@ The sample compares a passing baseline with a checkout run where the cart no lon
 | Command | Output |
 | --- | --- |
 | `validate RUN.json` | Confirms the input follows the run format |
-| `report RUN.json [--json]` | Markdown report or normalized JSON and summary |
+| `report RUN.json [--json or --junit]` | Markdown, JUnit XML, or normalized JSON and summary |
 | `compare BASELINE.json CURRENT.json` | Added, removed, changed, regressed, and recovered case IDs |
 | `gate CURRENT.json [BASELINE.json]` | JSON release decision and an exit code for CI |
 
 Use the same case ID across runs. The pass rate covers executed cases. Coverage is the percentage of listed cases with a pass or fail result. Read the [run format and release policy](docs/run-format.md) for examples and edge cases.
+
+## From test plan to release
+
+Use the [workflow guide](docs/workflow.md) to start a run from a test plan, record individual results, publish JUnit XML, and run a configurable gate from another GitHub repository.
 
 ## Development
 

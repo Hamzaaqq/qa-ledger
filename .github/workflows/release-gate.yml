@@ -1,0 +1,43 @@
+name: QA Ledger release gate
+on:
+  workflow_call:
+    inputs:
+      run-file:
+        required: true
+        type: string
+      baseline-file:
+        type: string
+        default: ''
+      policy-file:
+        type: string
+        default: ''
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hamzaaqq/qa-ledger
+          ref: v1.1.0
+          path: .qa-ledger-tool
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Run gate
+        shell: bash
+        env:
+          RUN_FILE: ${{ inputs.run-file }}
+          BASELINE_FILE: ${{ inputs.baseline-file }}
+          POLICY_FILE: ${{ inputs.policy-file }}
+        run: |
+          args=()
+          if [[ -n "$POLICY_FILE" ]]; then args+=(--policy "$POLICY_FILE"); fi
+          args+=(-- "$RUN_FILE")
+          if [[ -n "$BASELINE_FILE" ]]; then args+=("$BASELINE_FILE"); fi
+          node .qa-ledger-tool/bin/qa-ledger.mjs gate "${args[@]}"
