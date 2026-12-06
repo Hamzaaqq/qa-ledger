@@ -1,0 +1,22 @@
+{
+  "name": "Checkout baseline",
+  "cases": [
+    {
+      "id": "NAV-01",
+      "title": "Open the product listing",
+      "status": "pass"
+    },
+    {
+      "id": "CART-01",
+      "title": "Cart persists after refresh",
+      "status": "pass",
+      "expected": "The item remains in the cart",
+      "actual": "The item remains in the cart"
+    },
+    {
+      "id": "MOB-01",
+      "title": "Read the cart on mobile",
+      "status": "skip"
+    }
+  ]
+}

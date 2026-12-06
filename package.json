@@ -1,0 +1,16 @@
+{
+  "name": "qa-ledger",
+  "version": "1.0.0",
+  "description": "Validate and compare manual QA runs",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "qa-ledger": "./bin/qa-ledger.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
